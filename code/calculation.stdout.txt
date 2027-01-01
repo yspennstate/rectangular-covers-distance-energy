@@ -1,0 +1,7 @@
+check,cases,failures,control_failures
+scale_identity,861,0,0
+index_range,861,0,0
+even_depth,441,0,0
+odd_depth,420,0,0
+pair_bins,87381,0,1740
+closed_square,320,0,24

@@ -1,0 +1,1498 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{longtable,booktabs,array,graphicx}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+
+\title[Rectangular covers and distance energy]
+{Rectangular covers for translations with large distance energy}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim
+Benin School of Computer Science and Engineering, The Hebrew
+University of Jerusalem, Jerusalem, Israel. Work done while in
+research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\subjclass[2020]{42B10, 28A75, 52C17}
+\keywords{Distance measures, Fourier decay, weighted extension,
+rectangular covers}
+
+\begin{document}
+
+\begin{abstract}
+Let \(X,Y\) be independent planar random variables whose laws,
+after restriction to any dyadic square and rescaling, have Fourier
+decay of order one half up to logarithmic factors. We consider the
+squared Fourier norm of the law of \(\phi(X-Y+z)\) on the band
+\(L\leq |T|\leq 2L\), where \(\phi\) is positively homogeneous
+of degree one, smooth away from the origin, and has angular
+profile \(g>0\) with \(g+g''>0\). Inside a translation square
+of side comparable to \(L^{-1/2}\), the fine squares on which this energy
+exceeds \(\lambda L^{-1/2}\) admit a simultaneous cover by rectangles
+of sides \(C/(Ld)\) and \(C/(Ld^2)\). At each dyadic scale \(d\)
+the number of rectangles is at most \(d^2\lambda^{-2}\) times a
+polynomial in \(1+\log L\). Each fine square lies wholly in one
+rectangle. For fixed laws this bounds the Hausdorff
+dimension of the translations at which the law of \(\phi(X-Y+z)\) has less than
+a given Sobolev regularity, and shows that for every translation the
+law has a square integrable density. The proof combines radial localization with a weighted
+estimate for pairs of directions at a prescribed angular separation.
+\end{abstract}
+
+\maketitle
+\pagestyle{plain}
+
+\section{Introduction}\label{sec:intro}
+
+For a fixed translation of one planar set relative to another,
+the distribution of the distances between the two sets depends on
+the translation. We ask how the translations for which a frequency
+band carries large energy are distributed in the plane.
+
+For Euclidean distance, Fraser and Pham
+\cite[Theorem~2.1]{FraserPham} obtain lower bounds on the Hausdorff
+dimension of pinned distance sets, and positive Lebesgue measure
+under a stronger inequality, using the Fourier spectra of two
+measures. Our question concerns one frequency band and the geometry
+of a set of translations. The hypothesis is a Fourier estimate on
+every normalized dyadic restriction of each of the two laws.
+
+The rectangles in our conclusion have the dimensions of the dual
+rectangles of a curved frequency arc. Kim and Ko
+\cite[Theorem~1.1 and Remark~1.2]{KimKo} prove weighted square
+function estimates for the parabola using multiscale families of
+such rectangles and their dilates. Their estimates allow an
+arbitrarily small power loss and extend to locally finite positive
+Borel measures. Schippa \cite[Theorem~1.1]{Schippa} obtains a
+fourth-power estimate with logarithmic loss for a class of product
+weights. Here a discrete estimate for pairs of directions at one
+angular separation suffices. Lemma~\ref{lem:sampling} applies to
+finite positive sampling measures supported in a disk about the
+origin of radius \(CM\), where \(M\) is the number of angular
+intervals. These measures may be supported on finitely many points.
+
+For independent samples satisfying \eqref{eq:decay} and a
+positively homogeneous gauge satisfying \eqref{eq:curvature},
+Theorem~\ref{thm:cover} bounds the number of rectangles at
+separation \(d\) by \(P_n d^2\lambda^{-2}\). The lists together
+cover the exceptional squares. In words, the translations with an
+unusually large energy are few and lie along short thin plates, the
+more so the closer the interacting directions are.
+Corollary~\ref{cor:dimension} converts the count into a dimension estimate, and
+Figure~\ref{fig:dimension} shows the bound. The distinction between covering points
+and covering whole squares enters in the last step, where we use
+the greedy pricing argument of Chv\'atal \cite{Chvatal}.
+
+\section{Model}\label{sec:model}
+
+Let \phantomsection\label{nt:n}\(n\geq0\) be an integer and put
+\phantomsection\label{nt:L}\(L=2^n\).
+The fine length is \phantomsection\label{nt:Linv}\(L^{-1}=2^{-n}\)
+and the intermediate length is
+\phantomsection\label{nt:Lhalf}\(L^{-1/2}=2^{-n/2}\).
+We use \phantomsection\label{nt:pi}\(\pi\) for the circle constant
+and \phantomsection\label{nt:imag}\(\mathrm{i}\) for the imaginary unit.
+Write \phantomsection\label{nt:e}\(e(t)=\exp(2\pi\mathrm{i}t)\).
+For a finite measure \phantomsection\label{nt:sigma}\(\sigma\)
+and a frequency vector \phantomsection\label{nt:xi}\(\xi\),
+our \phantomsection\label{nt:Fourier}Fourier transform is
+\[
+ \widehat{\sigma}(\xi)=\int e(-x\cdot\xi)\,d\sigma(x).
+\]
+We use the same convention for integrable functions.
+In the planar case the underlying space is
+\phantomsection\label{nt:plane}\(\mathbb R^2\), with
+\phantomsection\label{nt:dot}\(x\cdot\xi\) its Euclidean inner product.
+The notation \phantomsection\label{nt:norm}\(|\cdot|\) denotes
+Euclidean length or complex modulus, and
+\phantomsection\label{nt:hilbert}\(\|\cdot\|\) denotes the Hilbert space norm.
+The norm in \phantomsection\label{nt:Ltwo}\(L^2(m)\) uses the
+indicated measure \(m\), with Lebesgue measure understood when
+the measure is omitted.
+
+Let \phantomsection\label{nt:X}\(X\) and
+\phantomsection\label{nt:Y}\(Y\) be independent random variables
+in the unit square with respective probability laws
+\phantomsection\label{nt:mu}\(\mu\) and
+\phantomsection\label{nt:nu}\(\nu\).
+We write \phantomsection\label{nt:expect}\(\mathbb E\) for expectation
+and \phantomsection\label{nt:prob}\(\mathbb P\) for probability.
+
+At depth \phantomsection\label{nt:grid}\(j\geq0\) use the dyadic
+partition into squares of side \(2^{-j}\), taking half-open squares
+and assigning the outer boundary of the unit square to its adjacent cells.
+For a cell \phantomsection\label{nt:D}\(D\) with \(\sigma(D)>0\),
+where \(\sigma\in\{\mu,\nu\}\), write
+\phantomsection\label{nt:restriction}\(\sigma|_D\) for the
+restriction of \(\sigma\) to \(D\). Let
+\phantomsection\label{nt:conditional}\(\sigma_D\) be the image of
+\(\sigma|_D/\sigma(D)\) under translation by minus the center of
+\(D\) followed by dilation by \(2^j\).
+Its Fourier transform is
+\phantomsection\label{nt:conditionalhat}\(\widehat{\sigma_D}\).
+We use \phantomsection\label{nt:log}\(\log\) for the natural logarithm
+and \phantomsection\label{nt:logtwo}\(\log_2\) for the logarithm to base two.
+We assume that there are fixed constants
+\phantomsection\label{nt:Czero}
+\(C_0\geq1\) and
+\phantomsection\label{nt:P}
+\(P\geq0\) such that
+\begin{equation}\label{eq:decay}
+ |\widehat{\sigma_D}(\xi)|
+ \leq C_0(1+n+j+\log(2+|\xi|))^P(1+|\xi|)^{-1/2}
+\end{equation}
+for both laws, every such cell including the root, and all
+\(\xi\in\mathbb R^2\). The laws may depend on \(n\).
+
+By a gauge we mean a function
+\phantomsection\label{nt:phi}\(\phi:\mathbb R^2\longrightarrow[0,\infty)\)
+with \(\phi(0)=0\), smooth away from the origin and positively
+homogeneous of degree one. Explicitly, \(\phi(aw)=a\phi(w)\)
+for every \(w\in\mathbb R^2\) and every \(a>0\).
+For an angle \phantomsection\label{nt:angle}\(\theta\) in radians put
+\phantomsection\label{nt:etheta}\(e_\theta=(\cos\theta,\sin\theta)\)
+and \phantomsection\label{nt:perp}\(e_\theta^\perp=(-\sin\theta,\cos\theta)\).
+The angular profile is
+\phantomsection\label{nt:g}\(g(\theta)=\phi(e_\theta)\), so
+\(\phi(re_\theta)=rg(\theta)\) for \(r>0\).
+Write \phantomsection\label{nt:gprime}\(g'\) and
+\phantomsection\label{nt:gsecond}\(g''\) for its first and second
+angular derivatives. We require positivity of the profile and
+of the curvature factor
+\phantomsection\label{nt:curvature}\(g+g''\), that is,
+\begin{equation}\label{eq:curvature}
+             g>0,\qquad g+g''>0
+\end{equation}
+on the circle. Euclidean distance corresponds to \(g=1\).
+We do not require the two supports to be separated.
+
+Let \phantomsection\label{nt:z}\(z\) range over a fixed bounded region
+of the plane. With \phantomsection\label{nt:T}\(T\) the real frequency
+variable, define the band energy
+\phantomsection\label{nt:E}\(E_n(z)\) by
+\begin{equation}\label{eq:energy}
+ E_n(z)=\int_{L\leq |T|\leq2L}
+       \left|\mathbb E e(-T\phi(X-Y+z))\right|^2\,dT .
+\end{equation}
+
+Constants denoted by \phantomsection\label{nt:C}\(C\) may increase
+and depend only on \(C_0,P,\phi\) and the bound on the translation
+region, with any additional fixed dependence specified locally.
+For nonnegative quantities \phantomsection\label{nt:compA}\(A\)
+and \phantomsection\label{nt:compB}\(B\), write
+\phantomsection\label{nt:comparison}\(A\lesssim B\) if \(A\leq CB\)
+and \phantomsection\label{nt:lower}\(A\gtrsim B\) if \(B\lesssim A\).
+The notation \phantomsection\label{nt:asymp}\(A\asymp B\) means
+that both inequalities hold.
+A quantity \phantomsection\label{nt:bigO}\(O(B)\) has modulus at most \(CB\).
+Throughout, \phantomsection\label{nt:Pn}\(P_n=C(2+n)^C\) may
+increase from one occurrence to the next. A single polynomial
+suffices in the theorem.
+
+Write \phantomsection\label{nt:ceil}\(\lceil t\rceil\) for the
+least integer at least \(t\) and
+\phantomsection\label{nt:floor}\(\lfloor t\rfloor\) for the
+greatest integer at most \(t\).
+Put \phantomsection\label{nt:hzero}\(h_0=\lceil n/2\rceil\), and let
+\phantomsection\label{nt:H}\(H\) be one dyadic translation square
+of depth \(h_0\) in the fixed region.
+For the covering assertion we take the closures of \(H\) and of
+its depth-\(n\) subsquares \phantomsection\label{nt:Q}\(Q\).
+Given \phantomsection\label{nt:lambda}\(\lambda>0\), call \(Q\)
+exceptional if the normalized energy
+\phantomsection\label{nt:scaledE}\(\sqrt L E_n(z)\) satisfies
+\[
+                \sqrt L\sup_{z\in Q}E_n(z)>\lambda .
+\]
+The list index is an integer
+\phantomsection\label{nt:i}\(0\leq i\leq\lfloor n/4\rfloor\),
+and its scale is \phantomsection\label{nt:d}\(d=2^{-i}\).
+The factors in the count are
+\phantomsection\label{nt:dsquare}\(d^2=2^{-2i}\) and
+\phantomsection\label{nt:lambdainv}\(\lambda^{-2}=1/\lambda^2\).
+
+\begin{theorem}\label{thm:cover}
+For the independent samples and gauge defined above, under
+\eqref{eq:decay} and \eqref{eq:curvature}, there is a
+list at each index \(i\) consisting of at most
+\begin{equation}\label{eq:count}
+                       P_n d^2\lambda^{-2}
+\end{equation}
+closed rectangles of sides
+\begin{equation}\label{eq:sides}
+                     \frac{C}{Ld},\qquad\frac{C}{Ld^2}.
+\end{equation}
+The rectangles may have arbitrary orientations. Every exceptional
+square is contained, including its boundary, in one rectangle
+from the union of the lists. The lists with
+\(d<\lambda/P_n\) can be taken empty.
+\end{theorem}
+
+
+\begin{corollary}\label{cor:dimension}
+Let \(\mu,\nu\) be fixed laws which satisfy \eqref{eq:decay} for every
+\(n\) with the same constants, and let
+\phantomsection\label{nt:rhoz}\(\rho_z\) be the law of \(\phi(X-Y+z)\).
+\begin{enumerate}
+\item[(i)] For every \(z\) and every \(\gamma<1/4\) the law \(\rho_z\) belongs to the
+Sobolev space \(H^\gamma(\mathbb R)\). In particular it has a density in \(L^2(\mathbb R)\).
+\item[(ii)] For \(0<\alpha<3/8\) put
+\phantomsection\label{nt:alpha}\(\delta=\min(\alpha,1/4)\) and let
+\phantomsection\label{nt:excset}\(S_\alpha\) be the set of \(z\) for which \(\rho_z\)
+does not belong to \(H^\gamma(\mathbb R)\) for some \(\gamma<1/4+\alpha/2\). Then
+\begin{equation}\label{eq:dimension}
+ \dim_{\mathrm H}S_\alpha\le1+\frac{2\alpha}{1-\delta}<2 .
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+Here \phantomsection\label{nt:sobolev}\(H^\gamma(\mathbb R)\) consists of the finite measures
+\(\rho\) with \(\int(1+|T|)^{2\gamma}|\widehat\rho(T)|^2dT<\infty\), and
+\phantomsection\label{nt:dimH}\(\dim_{\mathrm H}\) is the Hausdorff dimension.
+The bound in (ii) tends to one as \(\alpha\to0\). The
+corollary is proved at the end of Section~\ref{sec:cover}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.62\textwidth]{fig_dimension.pdf}
+\caption{The bound \eqref{eq:dimension} as a function of \(\alpha\). The slope at the origin
+is two. At \(\alpha=1/4\) the smallest angular separation \(L^{-1/4}\) of the lists takes over and
+the graph becomes a line, which reaches the trivial value two at \(\alpha=3/8\).}
+\label{fig:dimension}
+\end{figure}
+
+The independence assumption matters. For example, if \(X\) is
+uniform on the unit square and \(Y=X\), both marginal laws satisfy
+\eqref{eq:decay}. Indeed their normalized restrictions are uniform
+on the centered unit square, and the product of the two
+one-dimensional Fourier integrals is \(O((1+|\xi|)^{-1})\).
+But \(E_n(z)=2L\) for every \(z\). With \(\lambda=L\) every
+square is exceptional while the cutoff in the theorem eventually
+excludes every index.
+
+\section{Sampling at one angular separation}\label{sec:sampling}
+
+Write \phantomsection\label{nt:u}\(u(\theta)=\nabla\phi(e_\theta)\),
+where \phantomsection\label{nt:gradient}\(\nabla\) is the Euclidean
+gradient. Denote the angular derivative by
+\phantomsection\label{nt:uprime}\(u'\).
+Positive homogeneity and differentiation give
+\begin{equation}\label{eq:gradient}
+ u=g e_\theta+g'e_\theta^\perp,\qquad
+ u'=(g+g'')e_\theta^\perp .
+\end{equation}
+In particular \(|u|\asymp1\). In coordinates along the tangent
+and normal at the middle of a sufficiently short arc, the curve
+\(u\) is a graph whose second derivative has constant sign and
+modulus bounded below. Indeed its velocity has modulus \(g+g''\),
+and its tangent direction turns at unit speed in \(\theta\).
+Thus its curvature is \(1/(g+g'')\). Compactness gives a fixed
+finite partition into arcs with these properties on slightly
+larger arcs.
+
+Let \phantomsection\label{nt:M}\(M\geq1\) be a dyadic integer.
+The angular mesh in turns is
+\phantomsection\label{nt:Minv}\(M^{-1}=1/M\).
+For integers \phantomsection\label{nt:l}\(0\leq l<M\), take the
+midpoints \phantomsection\label{nt:theta}\(\theta_l=2\pi(l+1/2)/M\)
+and put \phantomsection\label{nt:ul}\(u_l=u(\theta_l)\).
+For a second index \phantomsection\label{nt:lprime}\(l'\) use
+\phantomsection\label{nt:ulprime}\(u_{l'}=u(\theta_{l'})\).
+Restrict the list to one of the short arcs
+\phantomsection\label{nt:arc}\(\mathcal A\).
+Measure separation along this arc in turns, dividing the
+difference in angle by \(2\pi\).
+
+For \(d=2^{-i}\), \(0\leq i\leq\lfloor(\log_2 M)/2\rfloor\),
+let \phantomsection\label{nt:pairs}\(\mathcal P_d(\mathcal A)\)
+consist of the ordered pairs
+with separation in \((d/2,d]\), except that the last class
+contains all separations at most \(d\), including zero.
+
+For a finite positive Borel measure \phantomsection\label{nt:m}\(m\)
+on the plane, write \phantomsection\label{nt:Z}\(Z_d(m)\) for the
+supremum of its masses on closed rectangles in any orientation
+with short side \phantomsection\label{nt:dinv}\(d^{-1}=1/d\)
+and long side \phantomsection\label{nt:dinvsq}\(d^{-2}=1/d^2\).
+We use the Hilbert space tensor product
+\phantomsection\label{nt:tensor}\(\otimes\), with
+\(\|a\otimes b\|=\|a\|\|b\|\).
+
+\begin{lemma}\label{lem:sampling}
+Let \phantomsection\label{nt:Al}\(A_l\) and
+\phantomsection\label{nt:Dl}\(D_l\) be vectors in two
+finite-dimensional complex Hilbert spaces with
+\(\sum_l\|A_l\|^2\leq1\) and \(\sum_l\|D_l\|^2\leq1\).
+In an ordered pair the second vector is
+\phantomsection\label{nt:Dlprime}\(D_{l'}\).
+Suppose \(m\) is supported in a disk about zero of radius
+\phantomsection\label{nt:supportradius}\(CM\), with a fixed
+radius constant on which the estimate may depend.
+For \phantomsection\label{nt:v}\(1/2\leq |v|\leq4\),
+\begin{equation}\label{eq:sampling}
+ \int\left\|M^{-1}\!
+ \sum_{(l,l')\in\mathcal P_d(\mathcal A)}
+ A_l\otimes D_{l'}\,e\big(v(u_l+u_{l'})\cdot x\big)
+ \right\|^2dm(x)
+ \leq C d^2 Z_d(m).
+\end{equation}
+The same estimate holds for any sublist of the ordered pairs.
+\end{lemma}
+
+\begin{proof}
+Divide the parameter arc into intervals of length \(d\) in turns,
+allowing shorter end intervals.
+For a pair of intervals \phantomsection\label{nt:IJ}\(I\) and
+\phantomsection\label{nt:J}\(J\) occurring in the sum, let
+\phantomsection\label{nt:aI}\(a_I\) and
+\phantomsection\label{nt:bJ}\(b_J\) be the nonnegative coefficient
+norms given by
+\phantomsection\label{nt:aIsq}\(a_I^2=\sum_{l\in I}\|A_l\|^2\) and
+\phantomsection\label{nt:bJsq}\(b_J^2=\sum_{l'\in J}\|D_{l'}\|^2\).
+Membership refers to the corresponding angles.
+Denote the part of the normalized sum from this pair by
+\phantomsection\label{nt:F}\(F\).
+The intervals have combined diameter \(O(d)\). Taylor's formula
+in tangent and normal coordinates puts the frequencies of \(F\)
+in a translate of a rectangle of widths \(Cd,Cd^2\).
+
+After removal of a common modulation, reproduce \(F\) by
+convolution with the inverse Fourier transform of a smooth
+cutoff equal to one on this frequency rectangle.
+Write \phantomsection\label{nt:yone}\(y_1\) and
+\phantomsection\label{nt:ytwo}\(y_2\) for the tangent and normal
+coordinates. The dilation has area factor
+\phantomsection\label{nt:dcube}\(d^3=d\,d^2\).
+For every positive integer \phantomsection\label{nt:decayN}\(N\),
+integration by parts bounds the absolute kernel by
+\[
+           C_N d^3(1+d|y_1|+d^2|y_2|)^{-N}
+\]
+with \phantomsection\label{nt:CN}\(C_N\) depending on \(N\).
+Throughout, a subscript on a constant permits dependence on that
+subscript. The kernel has
+bounded integral. Cauchy--Schwarz against its absolute value
+therefore bounds the squared norm of \(F\) by a constant times
+the convolution of \(\|F\|^2\) with this majorant.
+
+Tile the plane by rectangles of sides \(d^{-1},d^{-2}\) in the
+chosen coordinates. For each \(y\), integration of the majorant
+at \(x-y\) against \(dm(x)\) costs at most \(Cd^3Z_d(m)\),
+by summing its decay over the tiles. If \(|y|\) is more than
+twice the support radius plus \(2M\), then \(|x-y|\geq |y|/2\)
+on the support. Since the scale product
+\phantomsection\label{nt:Md}\(Md^2\) is at least one, twenty
+powers of decay give the additional factor \((1+|y|^2/M^2)^{-10}\) up to a
+constant, where \phantomsection\label{nt:Msquare}\(M^2\) is the
+squared spatial scale. Take \(N\) large enough for the remaining powers to
+be summable. Consequently
+\begin{equation}\label{eq:kernel}
+ \int\|F\|^2\,dm
+ \lesssim d^3 Z_d(m)
+ \int_{\mathbb R^2}(1+|y|^2/M^2)^{-10}\|F(y)\|^2\,dy .
+\end{equation}
+
+We claim that a disk of radius \(1/M\) contains at most \(C/d\)
+frequencies of \(F\), counted with multiplicity. The factor \(v\)
+changes all tolerances by bounded factors. Use a common graph
+coordinate on the short arc, writing the curve as
+\((a,f(a))\), with \phantomsection\label{nt:graphA}\(a\) the first
+coordinate and \phantomsection\label{nt:graphF}\(f\) the graph
+function. The first coordinates of consecutive
+points are separated by quantities comparable to \(1/M\).
+In the last class, the first interval gives \(O(1+Md)\)
+possibilities for the first point. Fixing the first coordinate
+of the sum to accuracy \(O(1/M)\) leaves boundedly many choices
+for the second point. As \(Md^2\in\{1,2\}\), this proves the claim
+in that class.
+
+In the other classes let \phantomsection\label{nt:graphB}\(b\) be
+the prescribed first coordinate of the sum. Replacing the first
+coordinate of the second point by \(b-a\) incurs an error \(O(1/M)\)
+in its second coordinate because the slope
+\phantomsection\label{nt:graphprime}\(f'\) is bounded.
+Use the slightly extended graph at
+the endpoints. The separation gives \(|2a-b|\gtrsim d\) for
+large \(M\), as \(1/M\) is then small compared to \(d\).
+On each side of \(b/2\) in this range,
+\[
+ \left|\frac{d}{da}\{f(a)+f(b-a)\}\right|
+             =|f'(a)-f'(b-a)|\gtrsim d .
+\]
+The derivative has constant sign on each side. A prescribed
+second coordinate to accuracy \(O(1/M)\) thus restricts \(a\)
+to an interval of length \(O(1/(Md))\) on each side.
+The spacing gives \(O(1/d)\) choices, each with boundedly many
+partners. A change of the constant covers bounded \(M\).
+
+Expand the last integral in \eqref{eq:kernel}. The Fourier
+transform of its weight, at a frequency difference
+\phantomsection\label{nt:freqdiff}\(w\), has modulus at most
+\(CM^2(1+M|w|)^{-5}\), by rescaling and integration by parts.
+For each integer \phantomsection\label{nt:shell}\(q\geq0\), a disk
+of radius \(2^q/M\) is covered by \(O(2^{2q})\) disks of radius \(1/M\).
+The multiplicity estimate and a geometric sum therefore bound
+every absolute row sum of this kernel matrix by \(CM^2/d\).
+Applying \(2ab\leq a^2+b^2\) to pairs of coefficient norms
+bounds the integral by this row sum times the squared coefficient
+sum. The squared normalization is
+\phantomsection\label{nt:Minvsq}\(M^{-2}=1/M^2\), so the coefficient
+sum is at most \(M^{-2}a_I^2b_J^2\). We obtain
+\[
+             \|F\|_{L^2(m)}
+             \lesssim d\sqrt{Z_d(m)}\,a_I b_J .
+\]
+Each interval has boundedly many partner intervals in either
+role. Cauchy--Schwarz over the allowed interval pairs yields
+\(\sum_{I,J}a_Ib_J\lesssim1\). The triangle inequality proves
+\eqref{eq:sampling}. Deleting terms preserves the frequency
+multiplicity and the coefficient bounds.
+\end{proof}
+
+\section{Localization of the distance measure}\label{sec:local}
+
+We first record the estimate that controls the masses of the
+radial and angular groups.
+
+Let \phantomsection\label{nt:omega}\(\omega\) be the law of \(X-Y\).
+For a dyadic length \phantomsection\label{nt:s}\(L^{-1}\leq s\leq1\),
+replace each of \(X,Y\) by the center of its square of side \(s\)
+and area \phantomsection\label{nt:ssquare}\(s^2\).
+
+\begin{lemma}\label{lem:collision}
+For a set \phantomsection\label{nt:binB}\(B\) of diameter at most
+\(Cs\), let \phantomsection\label{nt:beta}\(\beta_B\) be the mass
+in \(B\) of any fixed translation of the difference of these centers.
+Suppose that the \(Cs\)-neighborhoods of the sets have uniformly
+bounded overlap. With the implicit constant allowed to depend
+on this fixed overlap bound, we have
+\begin{equation}\label{eq:collision}
+                        \sum_B\beta_B^2\leq P_n s^2 .
+\end{equation}
+The same estimate holds for the actual difference. In particular
+the mass of any ball of radius \(Cs\) under \(\omega\) is at most
+\(P_n s\).
+\end{lemma}
+
+\begin{proof}
+The mass \(\beta_B\) is a probability. Its square is the
+probability that two independent copies fall in \(B\). Moving
+each difference to its centers changes it by \(O(s)\). Bounded
+overlap therefore bounds the sum by a constant times the
+probability that two independent actual differences are within
+\phantomsection\label{nt:Cprime}\(C's\) of one another, where
+\(C'\) is a fixed enlargement constant. Gaussian majorization
+and Fourier inversion bound this probability by
+\[
+ Cs^2\int_{\mathbb R^2}\exp(-c s^2|\xi|^2)
+                         |\widehat{\omega}(\xi)|^2\,d\xi ,
+\]
+where \phantomsection\label{nt:gaussc}\(c>0\) is a fixed Gaussian
+decay constant. Indeed the function \(\exp(-|x|^2/(C's)^2)\), times a suitable
+constant, dominates the indicator of the ball,
+and its Fourier transform is a Gaussian with the indicated
+scaling.
+
+Write \phantomsection\label{nt:omegahat}\(\widehat{\omega}\),
+\phantomsection\label{nt:muhat}\(\widehat{\mu}\) and
+\phantomsection\label{nt:nuhat}\(\widehat{\nu}\) for the transforms
+of the difference law and the two sample laws, respectively.
+Independence gives
+\(\widehat{\omega}(\xi)=\widehat{\mu}(\xi)\widehat{\nu}(-\xi)\).
+The root estimates in \eqref{eq:decay} bound its squared modulus
+by
+\[
+ C(1+n+\log(2+|\xi|))^{4P}(1+|\xi|)^{-2}.
+\]
+The integral through radius one is bounded. Between radii one
+and \(1/s\), polar integration costs at most a polynomial in
+\(2+n\) times \(1+\log(1/s)\). On the shells from \(2^q/s\)
+to \(2^{q+1}/s\), for \(q\geq0\), the contributions are bounded
+by \(C(2+n+q)^{4P}\exp(-c4^q)\). Their sum is at most \(P_n\).
+This proves \eqref{eq:collision}. Taking a single ball and a
+square root gives the last assertion.
+\end{proof}
+
+\subsection*{Annuli and groups}
+
+Choose a smooth nonincreasing function
+\phantomsection\label{nt:chi}\(\chi\) on nonnegative radii,
+equal to one through radius one and zero from radius two onwards.
+Fix a sufficiently large integer
+\phantomsection\label{nt:kzero}\(k_0\), and first take \(n>k_0\).
+For \phantomsection\label{nt:w}\(w=X-Y+z\) decompose one into
+the outer cutoff \phantomsection\label{nt:aouter}\(a_0\), the
+annular cutoffs \phantomsection\label{nt:ak}\(a_k\) and the inner
+cutoff \phantomsection\label{nt:inner}\(a_*\), given by
+\begin{align*}
+ a_0(w)&=1-\chi(2|w|),\\
+ a_k(w)&=\chi(2^k|w|)-\chi(2^{k+1}|w|),
+                   &&1\leq k\leq n-k_0,\\
+ a_*(w)&=\chi(2^{n-k_0+1}|w|).
+\end{align*}
+The sum telescopes.
+The inner cutoff \(a_*\) is supported in a ball of radius
+\(2^{k_0}/L\). By Lemma~\ref{lem:collision} its mass is at most
+\(P_n/L\), uniformly in \(z\). Its squared band norm is at most
+\(2L(P_n/L)^2\leq P_n/L\), increasing the polynomial.
+
+Fix an annular index
+\phantomsection\label{nt:k}\(0\leq k\leq n-k_0\) and define
+\phantomsection\label{nt:r}\(r=2^{-k}\),
+\phantomsection\label{nt:h}\(h=\lceil(n+k)/2\rceil\),
+\phantomsection\label{nt:locals}\(s=2^{-h}\) and
+\phantomsection\label{nt:localM}\(M=Ls\).
+The radial scale in cell units is
+\phantomsection\label{nt:ratio}\(r/s\), and the quadratic phase
+scale is \phantomsection\label{nt:quadratic}\(Ls^2/r\). Then
+\begin{equation}\label{eq:scales}
+ M=2^{\lfloor(n-k)/2\rfloor},\qquad
+ M\leq r/s\leq2M,\qquad Ls^2/r\leq1 .
+\end{equation}
+On the bounded region in use \(a_k\) is supported where
+\(|w|\asymp r\). For derivative order
+\phantomsection\label{nt:cutofforder}\(q\geq0\), the derivatives
+are \phantomsection\label{nt:Oq}\(O_q(r^{-q})\), where the
+constant may depend on \(q\). The choice of \(k_0\) makes
+\phantomsection\label{nt:smallratio}\(s/r\) sufficiently small
+for every annulus.
+
+Take a depth-\(h\) subsquare \phantomsection\label{nt:K}\(K\)
+of \(H\), with center \phantomsection\label{nt:c}\(c\), and
+write \(z=c+sy\), where
+\phantomsection\label{nt:y}\(y=(z-c)/s\).
+For sample cells \phantomsection\label{nt:sample}\(U\) and
+\phantomsection\label{nt:V}\(V\) of side \(s\), with respective
+centers \phantomsection\label{nt:xU}\(x_U\) and
+\phantomsection\label{nt:yV}\(y_V\), use the coordinates
+\phantomsection\label{nt:xone}\(x_1=(X-x_U)/s\) and
+\phantomsection\label{nt:xtwo}\(x_2=(Y-y_V)/s\).
+On positive-mass cells their laws are
+\phantomsection\label{nt:muU}\(\mu_U\) and
+\phantomsection\label{nt:nuV}\(\nu_V\), respectively, in the
+convention of Section~\ref{sec:model}.
+Each normalized variable lies in the centered unit square.
+Write \phantomsection\label{nt:wzero}\(w_0=x_U-y_V+c\).
+Keep all positive-mass pairs with
+\(|w_0|\) between fixed small and large multiples of \(r\)
+chosen to include every possible contribution to \(a_k(w)\).
+As \(s/r\) is small, the vector stays away from zero even on a
+fixed small enlargement of the three normalized squares.
+
+Group these pairs by the integer \phantomsection\label{nt:b}\(b\)
+for which \(\phi(w_0)\in[bs,(b+1)s)\), and by
+the angular interval with midpoint \(\theta_l\) containing the
+direction of \(w_0\).
+\phantomsection\label{nt:ab}Define the radial reference
+\(a_b^{\rm rad}=bs\) as the left endpoint of the gauge radius bin.
+Let \phantomsection\label{nt:bbl}\(b_{bl}\) be the sum of the
+cell-pair probabilities
+\phantomsection\label{nt:pairmass}\(\mu(U)\nu(V)\) in this group.
+In polar coordinates Euclidean radius is gauge radius divided
+by \(g(\theta)\). Since \(g\) is smooth and positive, and
+\(r/M\asymp s\), these bins have diameter \(O(s)\).
+Changing a center vector by \(O(s)\) changes its gauge radius
+by \(O(s)\) and its direction by \(O(1/M)\). Thus the enlarged
+bins have bounded overlap. Lemma~\ref{lem:collision} gives
+\begin{equation}\label{eq:mass}
+                       \sum_{b,l}b_{bl}^2\leq P_n s^2 .
+\end{equation}
+
+\subsection*{The actual phase and radial localization}
+
+Fix a smooth function \phantomsection\label{nt:psi}\(\psi\)
+supported on \(1/2\leq |T|\leq4\), equal to one on \(1\leq|T|\leq2\).
+For a group \(b,l\), let
+\phantomsection\label{nt:rho}\(\rho_{bl,y}\) be its contribution
+to the law of \(\phi(w)\), weighted by \(a_k(w)\) at the actual
+vector \(w\). Thus its integral against a bounded function is
+the sum of the conditional integrals multiplied by the original
+cell-pair probabilities.
+For the real radius variable \phantomsection\label{nt:radius}\(t\),
+define \phantomsection\label{nt:fbl}\(f_{bl}(t,y)\) by its
+Fourier transform \phantomsection\label{nt:fblhat}\(\widehat f_{bl}\)
+in \(t\). In terms of the transform
+\phantomsection\label{nt:rhohat}\(\widehat{\rho_{bl,y}}\) of the
+group measure, this is
+\[
+       \widehat f_{bl}(T,y)
+                 =\psi(T/L)\widehat{\rho_{bl,y}}(T).
+\]
+For the displacement orders \phantomsection\label{nt:j}\(j=0,2\),
+define the vector \phantomsection\label{nt:Yjl}\(Y_{jl}(T,y)\),
+indexed by the radial bins, by
+\[
+ (Y_{jl}(T,y))_b=
+ \int_{\mathbb R} e(-Tt)
+       \left(\frac{t-a_b^{\rm rad}}s\right)^j f_{bl}(t,y)\,dt .
+\]
+
+\begin{lemma}\label{lem:phase}
+For the Fourier shift \phantomsection\label{nt:tau}\(\tau\in\mathbb R^2\)
+in the normalized translation variable, there are vector coefficients
+\phantomsection\label{nt:Cjl}\(C_{jl}(T,\tau)\), supported in
+\(L/2\leq|T|\leq4L\) in the first variable, such that on \(K\)
+\begin{align}
+ Y_{jl}(T,y)
+ &=\int_{\mathbb R^2}
+ e\big(\tau\cdot y-Ts u_l\cdot y\big)C_{jl}(T,\tau)\,d\tau ,
+                                                    \label{eq:phase}\\
+ |(C_{jl}(T,\tau))_b|
+ &\leq P_n M^{-1} b_{bl}(1+|\tau|)^{-20}.
+                                                    \label{eq:coeff}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Fix a contributing cell pair and set
+\phantomsection\label{nt:q}\(q=x_1-x_2+y\).
+In the phase \(T\phi(w_0+sq)\) remove
+\(T\phi(w_0)+Ts u_l\cdot q\).
+The first derivative mismatch is bounded by
+\[
+ Ls|\nabla\phi(w_0)-u_l|\lesssim M/M=1 .
+\]
+Indeed the gradient is homogeneous of degree zero and smooth
+in direction. The Taylor remainder of order two costs at most
+\(CLs^2/r\). For derivative order
+\phantomsection\label{nt:order}\(a\geq2\), let
+\phantomsection\label{nt:Ca}\(C_a\) denote a constant depending on
+the order. Derivatives in the normalized variables are bounded by
+\[
+           C_a Ls^a r^{1-a}
+          =C_a(Ls^2/r)(s/r)^{a-2}\lesssim_a1 .
+\]
+These estimates, including order zero and one by Taylor's
+formula, hold on a fixed enlargement of the normalized squares.
+Derivatives of the annular cutoff there are bounded as well.
+
+Multiply the exponential of the negative remainder in the
+\(e\) convention by the annular cutoff and a smooth compactly
+supported function equal to one on the three squares.
+Fourier inversion in \(x_1,x_2,y\), with respective frequency
+variables \(\xi\), \phantomsection\label{nt:zeta}\(\zeta\) and
+\(\tau\), writes this product as a superposition of exponentials
+with coefficient bounds
+\[
+              C_N(1+|\xi|+|\zeta|+|\tau|)^{-N}
+\]
+for every \(N\), by integration by parts. Integrating first in
+the two sample coordinates produces the product of the conditional
+transforms \phantomsection\label{nt:muUhat}\(\widehat{\mu_U}\)
+and \phantomsection\label{nt:nuVhat}\(\widehat{\nu_V}\) at the
+following arguments:
+\[
+          \widehat{\mu_U}(Ts u_l-\xi)
+          \widehat{\nu_V}(-Ts u_l-\zeta).
+\]
+Constant phases have modulus one. For a sufficiently small fixed
+\phantomsection\label{nt:cprime}\(c'>0\), the condition
+\(|\xi|+|\zeta|\leq c'M\) ensures that both arguments have
+magnitude comparable to \(M\).
+Condition \eqref{eq:decay}, with \(h\leq n\), bounds the
+product by \(P_n/M\). On the complementary region use the
+bound one and integrate the rapidly decreasing coefficient.
+Taking \(N\) sufficiently large gives the same bound after this
+integration, with \((1+|\tau|)^{-20}\) retained in both regions.
+The remaining exponential in \(y\) is the one in
+\eqref{eq:phase}.
+
+For the displacement of order \(j\), multiply the transform by
+\(e(Ta_b^{\rm rad})\), differentiate \(j\) times in \(T\),
+multiply by \((-2\pi\mathrm{i}s)^{-j}\), and undo the
+modulation. This is exactly the transform defining
+\((Y_{jl})_b\). Derivatives on \(\psi(T/L)\), with their
+normalization, cost \(O(1/M)\) each. Derivatives on the
+exponential introduce powers of
+\[
+                  \frac{\phi(w_0+sq)-a_b^{\rm rad}}s .
+\]
+This quotient and its normalized derivatives are bounded.
+For its value use the radius bin and the bounded gradient,
+and for higher derivatives use \(s/r\lesssim1\).
+The same inversion argument therefore applies to each
+differentiated term. Summing the bounds with the probabilities
+of the pairs in the group proves \eqref{eq:coeff}.
+\end{proof}
+
+Let \phantomsection\label{nt:Enk}\(E_{n,k}(z)\) be
+\eqref{eq:energy} with the factor \(a_k(w)\) inside the
+expectation. The regular mesh of radial references
+gives
+\[
+       \sup_{t\in\mathbb R}
+        \sum_b(1+|(t-a_b^{\rm rad})/s|^4)^{-1}<\infty .
+\]
+Indeed this is bounded by a constant times the sum of
+\((1+|b|^4)^{-1}\) over the integers after translating to a
+nearest mesh point. Put \phantomsection\label{nt:fb}\(f_b=\sum_l f_{bl}\).
+Weighted Cauchy--Schwarz at each \(t\) gives
+\[
+ \left\|\sum_b f_b\right\|_2^2
+ \lesssim\sum_b\int_{\mathbb R}
+       (1+|(t-a_b^{\rm rad})/s|^4)|f_b(t,y)|^2\,dt .
+\]
+The transform on the left agrees with the desired transform
+on the tested band. Applying Plancherel to both terms on the
+right, and Cauchy--Schwarz over the fixed partition into arcs,
+we obtain
+\begin{equation}\label{eq:radial}
+ E_{n,k}(z)\lesssim
+ \sum_{j=0,2}\sum_{\mathcal A}
+       \int_{\mathbb R}\left\|\sum_{l\in\mathcal A}
+                                      Y_{jl}(T,y)\right\|^2dT .
+\end{equation}
+The weight accounts for the entire radial output of the
+multiplier, including its tails.
+
+\section{The weighted estimate on the translation square}
+\label{sec:weighted}
+
+For a finite positive measure \(m\) on the translation plane,
+let \phantomsection\label{nt:Zd}\(\mathcal Z_d(m)\) be the
+supremum of its masses on closed rectangles of sides
+\(1/(Ld),1/(Ld^2)\) in any orientation.
+
+Fix \(k,j,\mathcal A\), suppressing them in the notation.
+For a gap \(d\) in Lemma~\ref{lem:sampling} define the integrated
+tensor norm \phantomsection\label{nt:BK}\(B_{K,d}(z)\) by
+\begin{equation}\label{eq:BK}
+ B_{K,d}(z)=
+ \int_{\mathbb R}
+ \left\|\sum_{(l,l')\in\mathcal P_d(\mathcal A)}
+          Y_{jl}(T,y)\otimes Y_{jl'}(T,y)\right\|\,dT .
+\end{equation}
+For a vector \(V\) one has \(\|V\otimes V\|=\|V\|^2\).
+Expanding the tensor square of the sum in \eqref{eq:radial}
+and grouping its ordered pairs therefore bounds the corresponding
+integral by \(\sum_d B_{K,d}(z)\). The two tensor factors use
+the same \(T\). Their angular frequencies add.
+
+\begin{proposition}\label{prop:weighted}
+For \(m\) supported on \(K\),
+\begin{equation}\label{eq:local}
+ \|B_{K,d}\|_{L^2(m)}
+       \leq P_n s d\sqrt{\mathcal Z_d(m)},\qquad
+ \sup_K B_{K,d}\leq P_n s d .
+\end{equation}
+Define \phantomsection\label{nt:Bd}\(B_d\) on \(H\) by
+\(B_{K,d}\) on its depth-\(h\) subsquares, assigning a boundary
+point to one containing
+subsquare by a fixed measurable convention. For every finite
+positive measure \(m\) on \(H\),
+\begin{equation}\label{eq:global}
+ \int_H L B_d(z)^2\,dm(z)\leq P_n d^2\mathcal Z_d(m),
+ \qquad
+ \sqrt L\sup_H B_d\leq P_n d .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:mass} and \eqref{eq:coeff},
+\begin{equation}\label{eq:list}
+ \left(\sum_l\|C_{jl}(T,\tau)\|^2\right)^{1/2}
+ \leq P_n\frac{s}{M}(1+|\tau|)^{-20}.
+\end{equation}
+Push \(m\) forward by
+\phantomsection\label{nt:x}\(x=L(z-c)=My\).
+The resulting measure is supported in a disk about zero of
+radius \(CM\), as required in Lemma~\ref{lem:sampling}.
+Its \(Z_d\) is precisely \(\mathcal Z_d(m)\), by dilation.
+
+Insert \eqref{eq:phase} twice in \eqref{eq:BK}, using
+\phantomsection\label{nt:tauprime}\(\tau'\) for the second Fourier
+shift. At fixed \(T,\tau,\tau'\), the scalar modulation
+\(e((\tau+\tau')\cdot y)\) is common to all the pairs.
+The remaining phase is
+\[
+          e\big(-(T/L)(u_l+u_{l'})\cdot x\big).
+\]
+Apply Lemma~\ref{lem:sampling} with \(v=-T/L\), normalizing
+each coefficient list by its square-sum norm and omitting a
+zero list. Restoring the normalization of the sum costs a
+factor \(M\). Thus the norm of this tensor sum in \(L^2(m)\)
+is bounded by
+\[
+ P_n M d\sqrt{\mathcal Z_d(m)}
+ \left(\frac{s}{M}\right)^2
+ (1+|\tau|)^{-20}(1+|\tau'|)^{-20}.
+\]
+The triangle inequality for the integral in \(L^2(m)\) allows
+integration of this bound in the shifts and in \(T\). The
+shift integrals are finite and the frequency support has
+length \(O(L)\). The resulting scale factor
+\phantomsection\label{nt:localscale}\(LM(s/M)^2\) reduces to
+\(s\), so the factor before \(d\sqrt{\mathcal Z_d(m)}\) is
+\[
+                  P_n LM(s/M)^2=P_n s ,
+\]
+since \(M=Ls\). This proves the first bound in \eqref{eq:local}.
+Apply it to a unit point mass to obtain the second.
+
+There are \phantomsection\label{nt:NK}\(N_K=4^{h-h_0}\)
+depth-\(h\) subsquares of \(H\).
+The normalization factor
+\phantomsection\label{nt:normalization}\(N_KLs^2\) satisfies
+\begin{equation}\label{eq:cancellation}
+ N_K Ls^2=2^{n-2h_0}=
+ \begin{cases}
+ 1,&n\text{ even},\\
+ 1/2,&n\text{ odd}.
+ \end{cases}
+\end{equation}
+Restrict \(m\) to the disjoint assigned pieces of the
+subsquares. Each restriction has rectangle masses bounded
+by \(\mathcal Z_d(m)\). Square the first inequality of
+\eqref{eq:local}, multiply by \(L\) and sum, using
+\eqref{eq:cancellation}. This proves the first inequality of
+\eqref{eq:global}. The second follows from \(\sqrt Ls\leq1\).
+All local formulas hold on the closed squares, so the boundary
+assignment preserves the estimates.
+\end{proof}
+
+\section{From the weighted estimate to a cover}\label{sec:cover}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cover}]
+The number of depth-\(n\) subsquares in \(H\) is
+\(4^{n-h_0}\leq L\). If \(\lambda\leq P_n/\sqrt L\), with
+the polynomial chosen to absorb the inner cutoff below, use
+these squares themselves at \(d=1\), enlarging the polynomial
+in \eqref{eq:count} and the side constant if necessary.
+This also respects the cutoff on \(d\). For \(n\leq k_0\) the
+trivial bound \(E_n\leq2L\) brings every nonempty exceptional
+family into this case after a fixed increase in the constants.
+An empty family needs no rectangles.
+
+For the remaining values of \(n\), apply Cauchy--Schwarz to the
+annular decomposition, including the inner cutoff. There are
+at most \(n+2\) terms. Its inner contribution to \(E_n\) is
+at most \(P_n/L\), including the Cauchy--Schwarz factor.
+By \eqref{eq:radial} and \eqref{eq:BK}, the remaining
+contribution is bounded by a polynomial in \(2+n\) times the
+sum of \(B_d\) over \(k,j,\mathcal A,d\). These choices are
+polynomially many, since the number of arcs is fixed and
+\[
+        i\leq\left\lfloor\frac{\log_2 M}{2}\right\rfloor
+          =\left\lfloor\frac{n-k}{4}\right\rfloor .
+\]
+
+For each exceptional \(Q\) choose a point of \(Q\) where
+\(\sqrt L E_n>\lambda\). The strict inequality in the definition
+ensures the existence of such a point.
+Outside the small-threshold case, the inner contribution times
+\(\sqrt L\) is at most \(\lambda/2\). Thus each exceptional
+square has a point and a choice of \(k,j,\mathcal A,d\) with
+\begin{equation}\label{eq:witness}
+                       \sqrt L B_d(z)>\lambda/P_n .
+\end{equation}
+Assign one such choice and one such point to each square.
+By \eqref{eq:global} each occurring scale satisfies
+\(d\geq\lambda/P_n\), after increasing the polynomial.
+
+Fix the choice of indices and consider only its assigned
+squares.
+Let \phantomsection\label{nt:N}\(N\) be their number, which we
+may suppose is positive. Call the assigned points their witnesses.
+Put \phantomsection\label{nt:width}\(w_d=1/(Ld)\) and
+\phantomsection\label{nt:length}\(\ell_d=1/(Ld^2)\). In particular
+\(L^{-1}\leq w_d\leq\ell_d\).
+
+Take a finite family of candidate rectangles with half-lengths
+\(10w_d,10\ell_d\), centers on the grid
+\phantomsection\label{nt:lattice}\(L^{-1}\mathbb Z^2\)
+within distance \(10\ell_d\) of \(H\), and directions in a
+finite net of angular mesh at most \(w_d/(10\ell_d)\) radians.
+Any nonempty collection of witnesses lying in a rectangle of
+sides \(w_d,\ell_d\) has its entire squares in one candidate.
+Indeed round its center to the grid, moving it by at most
+\(\sqrt2/(2L)\). The center remains in the prescribed region
+because the rectangle meets \(H\). Rounding the direction
+changes either coordinate of a witness relative to the original
+center by at most \(w_d/5\), using the distance of the witness
+from that center and the angular mesh. Every point of its square
+is within \(\sqrt2/L\) of the witness. The resulting transverse
+half-length is at most
+\[
+       w_d/2+\sqrt2/(2L)+w_d/5+\sqrt2/L<3w_d .
+\]
+The same estimate with \(\ell_d\) in place of \(w_d\) bounds
+the longitudinal half-length by \(3\ell_d\). These inequalities
+hold on the closures.
+
+Use the greedy rule of Chv\'atal
+\cite[pp.~234--235]{Chvatal} with unit costs.
+At each step select a candidate containing a largest number
+\phantomsection\label{nt:p}\(p\) of still uncovered squares,
+give each of these squares
+price \phantomsection\label{nt:price}\(1/p\), and remove them.
+The preceding construction
+applied to a single witness ensures \(p\geq1\) whenever any
+square remains. Place the prices as masses on the corresponding
+witnesses, obtaining a measure \phantomsection\label{nt:charges}\(m\)
+on \(H\). Coincident witnesses keep their separate charges.
+Each step contributes
+one to the total charge \phantomsection\label{nt:total}\(m(H)\),
+which therefore counts the selected rectangles.
+
+Consider any test rectangle of sides \(w_d,\ell_d\). Whenever
+\phantomsection\label{nt:remaining}\(j'\) of its witness squares
+remain, a candidate contains all
+\(j'\) squares, by the construction above. Each of these
+squares removed at that step consequently has price at most
+\(1/j'\). Ordering simultaneous removals arbitrarily proves
+\[
+           \mathcal Z_d(m)
+             \leq\sum_{a=1}^{N}\frac1a\leq1+\log L .
+\]
+Using \eqref{eq:witness} at the charged points and then
+\eqref{eq:global} gives
+\[
+  (\lambda/P_n)^2m(H)
+        \leq\int_H L B_d^2\,dm
+        \leq P_n d^2(1+\log L).
+\]
+This bounds the number of selected rectangles for the fixed
+choice. Sum over the polynomially many choices at each index
+\(i\), absorbing the harmonic factor and the other polynomial
+losses into \(P_n\). The candidates have sides \(20w_d,20\ell_d\).
+Every assigned square lies in one of them, and no index below
+the asserted cutoff was used.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:dimension}]
+Let \(\lambda=P_n\) with a polynomial larger than the one in the
+cutoff \(d<\lambda/P_n\) of Theorem~\ref{thm:cover}. All lists are then empty, so
+\(E_n(z)\le P_nL^{-1/2}\) for every \(z\) in the fixed region. Summation of
+\(L^{2\gamma}E_n(z)\) over \(n\) proves (i), since the low frequencies contribute a finite amount.
+
+For (ii) it suffices to consider \(z\) in a fixed bounded region. Let \(0<\alpha'<\alpha\) and
+\(\lambda=L^{-\alpha'}\). If \(\sqrt LE_n(z)\le L^{-\alpha'}\) for all but
+finitely many \(n\), then \(\rho_z\in H^\gamma(\mathbb R)\) for every \(\gamma<1/4+\alpha'/2\).
+Hence every point of \(S_\alpha\) is, for some \(\alpha'<\alpha\) from a fixed sequence tending
+to \(\alpha\), in an exceptional square for infinitely many \(n\).
+
+Fix \(\alpha'\) and put \phantomsection\label{nt:alphaprime}\(\delta'=\min(\alpha',1/4)\). The region is covered by \(O(L)\) squares \(H\).
+A rectangle \eqref{eq:sides} is covered by \(O(1/d)\) squares of side \(C/(Ld)\).
+By \eqref{eq:count} the exceptional squares at level \(n\) are therefore covered by
+\(P_nLd\lambda^{-2}\) squares of side \(C/(Ld)\) for each \(d\) with
+\(d\ge\max(\lambda/P_n,2^{-n/4})\). For \(1<\kappa\le2\) the sum of the powers
+\phantomsection\label{nt:kappa}\(\kappa\) of these sides is at most
+\[
+ P_nL^{1+2\alpha'-\kappa}\sum_d d^{\,1-\kappa}
+ \le P_nL^{1+2\alpha'-\kappa+(\kappa-1)\delta'} .
+\]
+The exponent of \(L\) is negative exactly when \(\kappa>1+2\alpha'/(1-\delta')\).
+For such \(\kappa\) the sum over \(n\) converges, and its tails bound the Hausdorff
+measure of order \(\kappa\) of the points which lie in exceptional squares for infinitely many \(n\). It
+vanishes. The bound increases with \(\alpha'\), and a countable union gives \eqref{eq:dimension}.
+For \(\alpha\le1/4\) the value \(1+2\alpha/(1-\alpha)\) is at most \(5/3\), and for
+\(1/4\le\alpha<3/8\) the value \(1+8\alpha/3\) is less than two.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Is \eqref{eq:dimension} sharp for some \(\alpha\)? Averaging over \(z\) suggests
+\(\sqrt LE_n(z)\approx L^{-1/2}\) for almost every \(z\), so one expects a nontrivial bound for all
+\(\alpha<1/2\). The present one stops at \(3/8\) because the lists end at separation \(L^{-1/4}\).
+\item Can the factor \(d^2\) in \eqref{eq:count} be improved for a special gauge such as the
+Euclidean norm? Lemma~\ref{lem:sampling} uses only the curvature and is applied to each separation alone.
+\item What remains if \(X\) and \(Y\) are dependent? The estimate \eqref{eq:collision} uses the product of the two
+Fourier transforms, and the example after the theorem shows that marginal conditions do not suffice.
+\item Is there an analogue for decay of another order in \eqref{eq:decay}? With order \(a\) in place of
+one half, the collision bound and the gain \(M^{-1}\) in \eqref{eq:coeff} both change, and the
+normalization \eqref{eq:cancellation} is no longer exact.
+\end{enumerate}
+
+\appendix
+
+\section{Finite checks}\label{sec:controls}
+
+The finite checks concern the discrete geometry used in the
+proof. The scale and index checks use the integer pairs
+\(0\leq k\leq n\leq40\). The angular check uses the model
+parabola with \(M=2^a\), \(0\leq a\leq8\), grouping ordered
+pairs by their first-coordinate sum, angular class and a bin
+of width \(1/M\) in the second-coordinate sum.
+The angular control replaces the curved graph by a line.
+The containment check uses five aspect scales and four rational
+rotations. It tests sixteen corner choices for each scale and rotation.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Check & Cases & Failures & Control failures\\
+\midrule
+Scale identity & 861 & 0 & 0\\
+Index range & 861 & 0 & 0\\
+Even depth & 441 & 0 & 0\\
+Odd depth & 420 & 0 & 0\\
+Angular bins & 87,381 & 0 & 1,740\\
+Closed squares & 320 & 0 & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the angular check, the cases count ordered pairs and
+the failures count bins with multiplicity greater than \(3/d\).
+For the square check, fourfold enlargement passed the tested
+corner configurations and threefold enlargement failed in 24.
+The scale checks have no separate adverse control. The general
+multiplicity and containment estimates follow from
+Lemma~\ref{lem:sampling} and Section~\ref{sec:cover}.
+
+\section*{Code and data availability}
+The recorded output of the finite checks of Appendix~\ref{sec:controls} and the program for the figure accompany the paper at
+\url{https://github.com/yspennstate/rectangular-covers-distance-energy}. The proofs use no numerical data.
+Math Brain, a shared memory in which claims and proofs are recorded and looked up, is at
+\url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at
+\url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are
+connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs,
+failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain
+framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). The work was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103). The use of Claude in this work was supported by Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{\large Declaration of generative AI use}
+This paper is part of a broader research project on AI proving mathematical problems. Agents running OpenAI Codex with GPT-6.3 Astra proposed and proved Theorem~\ref{thm:cover}, wrote the first text and ran the finite checks of Appendix~\ref{sec:controls}. Other Codex agents examined the proof. An agent running Claude Opus 5.6 (Anthropic) checked the argument by hand, added Corollary~\ref{cor:dimension}, the figure and the open problems, and revised the text. No proof assistant was used. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+
+\bibitem{Chvatal}
+V.~Chv\'atal,
+\emph{A greedy heuristic for the set-covering problem},
+Math. Oper. Res. \textbf{4} (1979), no.~3, 233--235,
+\url{https://doi.org/10.1287/moor.4.3.233}.
+
+\bibitem{FraserPham}
+J.~M. Fraser and T.~Pham,
+\emph{On Fourier decay and the distance set problem},
+arXiv preprint arXiv:2604.19486v1, 21 April 2026,
+\url{https://arxiv.org/abs/2604.19486v1}.
+
+\bibitem{KimKo}
+J.~Kim and H.~Ko,
+\emph{Weighted wave envelope estimates for the parabola},
+arXiv preprint arXiv:2511.04503v3,
+first submitted 6 November 2025, revised 2 October 2026,
+\url{https://arxiv.org/abs/2511.04503v3}.
+
+\bibitem{Schippa}
+R.~Schippa,
+\emph{Weighted decoupling inequalities via fractal bilinear
+Kakeya estimates},
+arXiv preprint arXiv:2610.32655v1, 23 October 2026,
+\url{https://arxiv.org/abs/2610.32655v1}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24156239}
+
+\end{thebibliography}
+
+\section*{Table of notation}
+
+\normalsize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}
+>{\raggedright\arraybackslash}p{0.51\textwidth}
+>{\centering\arraybackslash}p{0.11\textwidth}
+>{\centering\arraybackslash}p{0.11\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\(n\) & Fine dyadic depth and loss parameter
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:n]{p.~\pageref*{nt:n}}}\\
+\(L\) & Frequency scale \(2^n\)
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:L]{p.~\pageref*{nt:L}}}\\
+\(L^{-1}\) & Fine square side \(2^{-n}\).
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Linv]{p.~\pageref*{nt:Linv}}}\\
+\(L^{-1/2}\) & Intermediate length \(2^{-n/2}\).
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Lhalf]{p.~\pageref*{nt:Lhalf}}}\\
+\(\pi\) & Circle constant.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:pi]{p.~\pageref*{nt:pi}}}\\
+\(\mathrm{i}\) & Imaginary unit.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:imag]{p.~\pageref*{nt:imag}}}\\
+\(\sigma\) & Finite measure, in particular either sample law.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:sigma]{p.~\pageref*{nt:sigma}}}\\
+\(\xi\) & Fourier frequency vector.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:xi]{p.~\pageref*{nt:xi}}}\\
+\(e(t)\) & Exponential \(\exp(2\pi\mathrm{i}t)\).
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:e]{p.~\pageref*{nt:e}}}\\
+\(\widehat{\sigma}\) & Fourier transform with negative phase
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Fourier]{p.~\pageref*{nt:Fourier}}}\\
+\(\mathbb R^2\) & Euclidean plane.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:plane]{p.~\pageref*{nt:plane}}}\\
+\(x\cdot\xi\) & Euclidean inner product.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:dot]{p.~\pageref*{nt:dot}}}\\
+\(|\cdot|\) & Euclidean length or modulus.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:norm]{p.~\pageref*{nt:norm}}}\\
+\(\|\cdot\|\) & Hilbert space norm
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:hilbert]{p.~\pageref*{nt:hilbert}}}\\
+\(L^2(m)\) & Space of square-integrable functions for \(m\).
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Ltwo]{p.~\pageref*{nt:Ltwo}}}\\
+\(X\) & First planar sample
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:X]{p.~\pageref*{nt:X}}}\\
+\(Y\) & Independent second planar sample
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Y]{p.~\pageref*{nt:Y}}}\\
+\(\mu\) & Law of \(X\)
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:mu]{p.~\pageref*{nt:mu}}}\\
+\(\nu\) & Law of \(Y\)
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:nu]{p.~\pageref*{nt:nu}}}\\
+\(\mathbb E\) & Expectation
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:expect]{p.~\pageref*{nt:expect}}}\\
+\(\mathbb P\) & Probability
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:prob]{p.~\pageref*{nt:prob}}}\\
+\(j\) & Dyadic depth in the decay hypothesis
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:grid]{p.~\pageref*{nt:grid}}}\\
+\(D\) & Positive-mass conditioning square
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:D]{p.~\pageref*{nt:D}}}\\
+\(\sigma|_D\) & Restriction of the measure to \(D\).
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:restriction]{p.~\pageref*{nt:restriction}}}\\
+\(\sigma_D\) & Centered conditional probability rescaled by \(2^j\).
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:conditional]{p.~\pageref*{nt:conditional}}}\\
+\(\widehat{\sigma_D}\) & Fourier transform of the normalized restriction.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:conditionalhat]{p.~\pageref*{nt:conditionalhat}}}\\
+\(\log\) & Natural logarithm.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:log]{p.~\pageref*{nt:log}}}\\
+\(\log_2\) & Base-two logarithm.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:logtwo]{p.~\pageref*{nt:logtwo}}}\\
+\(C_0\) & Uniform Fourier decay constant.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Czero]{p.~\pageref*{nt:Czero}}}\\
+\(P\) & Exponent in the decay loss
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:P]{p.~\pageref*{nt:P}}}\\
+\(\phi\) & Gauge homogeneous of degree one for positive dilations.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:phi]{p.~\pageref*{nt:phi}}}\\
+\(\theta\) & Direction angle in radians.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:angle]{p.~\pageref*{nt:angle}}}\\
+\(e_\theta\) & Radial unit vector.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:etheta]{p.~\pageref*{nt:etheta}}}\\
+\(e_\theta^\perp\) & Positively rotated unit vector
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:perp]{p.~\pageref*{nt:perp}}}\\
+\(g\) & Positive angular profile \(\phi(e_\theta)\).
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:g]{p.~\pageref*{nt:g}}}\\
+\(g'\) & First angular derivative of \(g\).
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:gprime]{p.~\pageref*{nt:gprime}}}\\
+\(g''\) & Second angular derivative of \(g\).
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:gsecond]{p.~\pageref*{nt:gsecond}}}\\
+\(g+g''\) & Positive curvature factor of the gradient curve.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:curvature]{p.~\pageref*{nt:curvature}}}\\
+\(z\) & Translation in the fixed bounded region.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:z]{p.~\pageref*{nt:z}}}\\
+\(T\) & Real frequency of the distance law
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}}\\
+\(E_n\) & Squared Fourier norm on the tested band
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:E]{p.~\pageref*{nt:E}}}\\
+\(C\) & Constant depending on the fixed data
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:C]{p.~\pageref*{nt:C}}}\\
+\(A\) & First nonnegative comparison quantity.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:compA]{p.~\pageref*{nt:compA}}}\\
+\(B\) & Second nonnegative comparison quantity.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:compB]{p.~\pageref*{nt:compB}}}\\
+\(\gtrsim\) & Lower estimate up to a constant.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:lower]{p.~\pageref*{nt:lower}}}\\
+\(\lesssim\) & Upper estimate up to a constant.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:comparison]{p.~\pageref*{nt:comparison}}}\\
+\(\asymp\) & Two-sided comparison
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:asymp]{p.~\pageref*{nt:asymp}}}\\
+\(O(\cdot)\) & Absolute bound up to a constant.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:bigO]{p.~\pageref*{nt:bigO}}}\\
+\(P_n\) & Increasing polynomial loss \(C(2+n)^C\)
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Pn]{p.~\pageref*{nt:Pn}}}\\
+\(\lceil t\rceil\) & Least integer at least \(t\).
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:ceil]{p.~\pageref*{nt:ceil}}}\\
+\(\lfloor t\rfloor\) & Greatest integer at most \(t\).
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:floor]{p.~\pageref*{nt:floor}}}\\
+\(h_0\) & Translation depth \(\lceil n/2\rceil\).
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:hzero]{p.~\pageref*{nt:hzero}}}\\
+\(H\) & Translation square at depth \(h_0\)
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}}\\
+\(Q\) & Closed fine translation square
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Q]{p.~\pageref*{nt:Q}}}\\
+\(\lambda\) & Positive energy threshold
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:lambda]{p.~\pageref*{nt:lambda}}}\\
+\(\sqrt L E_n(z)\) & Normalized energy tested against \(\lambda\).
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:scaledE]{p.~\pageref*{nt:scaledE}}}\\
+\(i\) & Rectangle list index from \(0\) to \(\lfloor n/4\rfloor\).
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:i]{p.~\pageref*{nt:i}}}\\
+\(d\) & Angular scale \(2^{-i}\)
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:d]{p.~\pageref*{nt:d}}}\\
+\(d^2\) & Squared angular scale \(2^{-2i}\).
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:dsquare]{p.~\pageref*{nt:dsquare}}}\\
+\(\lambda^{-2}\) & Inverse squared energy threshold.
+& \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:lambdainv]{p.~\pageref*{nt:lambdainv}}}\\
+\(\nabla\) & Euclidean gradient.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:gradient]{p.~\pageref*{nt:gradient}}}\\
+\(u'\) & Angular derivative of \(u\).
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:uprime]{p.~\pageref*{nt:uprime}}}\\
+\(u\) & Gradient of the gauge on the circle.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:u]{p.~\pageref*{nt:u}}}\\
+\(M\) & Dyadic number of angular intervals
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:M]{p.~\pageref*{nt:M}}}\\
+\(M^{-1}\) & Angular mesh in turns and sum normalization.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:Minv]{p.~\pageref*{nt:Minv}}}\\
+\(M^{-2}\) & Squared sum normalization.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:Minvsq]{p.~\pageref*{nt:Minvsq}}}\\
+\(M^2\) & Squared spatial scale of the kernel weight.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:Msquare]{p.~\pageref*{nt:Msquare}}}\\
+\(l\) & Angular index from \(0\) to \(M-1\).
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:l]{p.~\pageref*{nt:l}}}\\
+\(l'\) & Second angular index of an ordered pair.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:lprime]{p.~\pageref*{nt:lprime}}}\\
+\(\theta_l\) & Midpoint of angular interval \(l\).
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:theta]{p.~\pageref*{nt:theta}}}\\
+\(u_l\) & Gradient at \(\theta_l\)
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:ul]{p.~\pageref*{nt:ul}}}\\
+\(u_{l'}\) & Gradient at the second midpoint.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:ulprime]{p.~\pageref*{nt:ulprime}}}\\
+\(\mathcal A\) & Short parameter arc.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:arc]{p.~\pageref*{nt:arc}}}\\
+\(\mathcal P_d(\mathcal A)\) & Ordered pairs at gap \(d\), with diagonal in last class
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:pairs]{p.~\pageref*{nt:pairs}}}\\
+\(m\) & Finite positive Borel sampling measure.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:m]{p.~\pageref*{nt:m}}}\\
+\(d^{-1}\) & Short sampling rectangle side.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:dinv]{p.~\pageref*{nt:dinv}}}\\
+\(d^{-2}\) & Long sampling rectangle side.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:dinvsq]{p.~\pageref*{nt:dinvsq}}}\\
+\(Z_d(m)\) & Supremum of sampling rectangle masses.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:Z]{p.~\pageref*{nt:Z}}}\\
+\(\otimes\) & Hilbert space tensor product
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:tensor]{p.~\pageref*{nt:tensor}}}\\
+\(A_l\) & First angular coefficient list
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:Al]{p.~\pageref*{nt:Al}}}\\
+\(D_l\) & Second angular coefficient list
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:Dl]{p.~\pageref*{nt:Dl}}}\\
+\(D_{l'}\) & Second vector in an ordered pair.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:Dlprime]{p.~\pageref*{nt:Dlprime}}}\\
+\(CM\) & Support radius in the sampling lemma.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:supportradius]{p.~\pageref*{nt:supportradius}}}\\
+\(v\) & Frequency dilation with \(1/2\leq |v|\leq4\).
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:v]{p.~\pageref*{nt:v}}}\\
+\(I\) & First parameter interval
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:IJ]{p.~\pageref*{nt:IJ}}}\\
+\(J\) & Partner parameter interval
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:J]{p.~\pageref*{nt:J}}}\\
+\(a_I\) & First coefficient norm on \(I\)
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:aI]{p.~\pageref*{nt:aI}}}\\
+\(b_J\) & Second coefficient norm on \(J\)
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:bJ]{p.~\pageref*{nt:bJ}}}\\
+\(a_I^2\) & Sum of squared first-vector norms on \(I\).
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:aIsq]{p.~\pageref*{nt:aIsq}}}\\
+\(b_J^2\) & Sum of squared second-vector norms on \(J\).
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:bJsq]{p.~\pageref*{nt:bJsq}}}\\
+\(F\) & Normalized sum for an interval pair.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:F]{p.~\pageref*{nt:F}}}\\
+\(y_1\) & Tangent coordinate of the kernel argument.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:yone]{p.~\pageref*{nt:yone}}}\\
+\(y_2\) & Normal coordinate of the kernel argument.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:ytwo]{p.~\pageref*{nt:ytwo}}}\\
+\(d^3\) & Frequency rectangle area factor.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:dcube]{p.~\pageref*{nt:dcube}}}\\
+\(N\) & Integer decay order in kernel estimates.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:decayN]{p.~\pageref*{nt:decayN}}}\\
+\(C_N\) & Constant depending on the decay order.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:CN]{p.~\pageref*{nt:CN}}}\\
+\(Md^2\) & Scale product, equal to \(1\) or \(2\) in the last class.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:Md]{p.~\pageref*{nt:Md}}}\\
+\(a\) & First coordinate on the graph.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:graphA]{p.~\pageref*{nt:graphA}}}\\
+\(b\) & Prescribed first coordinate of a sum.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:graphB]{p.~\pageref*{nt:graphB}}}\\
+\(f\) & Local graph function of the gradient curve.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:graphF]{p.~\pageref*{nt:graphF}}}\\
+\(f'\) & Slope of the local graph.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:graphprime]{p.~\pageref*{nt:graphprime}}}\\
+\(w\) & Frequency difference in the kernel matrix.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:freqdiff]{p.~\pageref*{nt:freqdiff}}}\\
+\(q\) & Nonnegative dyadic shell index.
+& \mbox{\S\ref{sec:sampling}} & \mbox{\hyperref[nt:shell]{p.~\pageref*{nt:shell}}}\\
+\(\omega\) & Law of the difference \(X-Y\).
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:omega]{p.~\pageref*{nt:omega}}}\\
+\(s\) & Dyadic sample cell side
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:s]{p.~\pageref*{nt:s}}}\\
+\(s^2\) & Area of a sample cell.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:ssquare]{p.~\pageref*{nt:ssquare}}}\\
+\(B\) & Collision bin of diameter at most \(Cs\).
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:binB]{p.~\pageref*{nt:binB}}}\\
+\(\beta_B\) & Mass of a collision bin \(B\).
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:beta]{p.~\pageref*{nt:beta}}}\\
+\(C'\) & Fixed collision radius enlargement constant.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:Cprime]{p.~\pageref*{nt:Cprime}}}\\
+\(c\) & Positive Gaussian decay constant.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:gaussc]{p.~\pageref*{nt:gaussc}}}\\
+\(\widehat{\omega}\) & Transform of the difference law.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:omegahat]{p.~\pageref*{nt:omegahat}}}\\
+\(\widehat{\mu}\) & Transform of the first sample law.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:muhat]{p.~\pageref*{nt:muhat}}}\\
+\(\widehat{\nu}\) & Transform of the second sample law.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:nuhat]{p.~\pageref*{nt:nuhat}}}\\
+\(\chi\) & Smooth radial cutoff.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:chi]{p.~\pageref*{nt:chi}}}\\
+\(k_0\) & Fixed depth reserved for the inner ball
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:kzero]{p.~\pageref*{nt:kzero}}}\\
+\(w\) & Actual translated difference
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:w]{p.~\pageref*{nt:w}}}\\
+\(a_0\) & Outer cutoff \(1-\chi(2|w|)\).
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:aouter]{p.~\pageref*{nt:aouter}}}\\
+\(a_k\) & Annular cutoff, including the outer piece.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:ak]{p.~\pageref*{nt:ak}}}\\
+\(a_*\) & Inner cutoff
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:inner]{p.~\pageref*{nt:inner}}}\\
+\(k\) & Annular index
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:k]{p.~\pageref*{nt:k}}}\\
+\(r\) & Annular radius \(2^{-k}\)
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:r]{p.~\pageref*{nt:r}}}\\
+\(h\) & Common cell depth \(\lceil(n+k)/2\rceil\).
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:h]{p.~\pageref*{nt:h}}}\\
+\(s\) & Cell side \(2^{-h}\) on the chosen annulus.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:locals]{p.~\pageref*{nt:locals}}}\\
+\(M\) & Angular interval count \(Ls=2^{\lfloor(n-k)/2\rfloor}\).
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:localM]{p.~\pageref*{nt:localM}}}\\
+\(r/s\) & Annular radius in cell units.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:ratio]{p.~\pageref*{nt:ratio}}}\\
+\(Ls^2/r\) & Quadratic phase scale, at most one.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:quadratic]{p.~\pageref*{nt:quadratic}}}\\
+\(q\) & Order of an annular cutoff derivative.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:cutofforder]{p.~\pageref*{nt:cutofforder}}}\\
+\(O_q(\cdot)\) & Bound with constant depending on \(q\).
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:Oq]{p.~\pageref*{nt:Oq}}}\\
+\(s/r\) & Cell side relative to the annular radius.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:smallratio]{p.~\pageref*{nt:smallratio}}}\\
+\(K\) & Depth-\(h\) subsquare of \(H\).
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}}\\
+\(c\) & Center of \(K\)
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:c]{p.~\pageref*{nt:c}}}\\
+\(y\) & Normalized translation coordinate
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:y]{p.~\pageref*{nt:y}}}\\
+\(U\) & Cell containing \(X\)
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:sample]{p.~\pageref*{nt:sample}}}\\
+\(V\) & Cell containing \(Y\)
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:V]{p.~\pageref*{nt:V}}}\\
+\(x_U\) & Center of \(U\).
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:xU]{p.~\pageref*{nt:xU}}}\\
+\(y_V\) & Center of \(V\).
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:yV]{p.~\pageref*{nt:yV}}}\\
+\(x_1\) & Normalized coordinate of \(X\).
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:xone]{p.~\pageref*{nt:xone}}}\\
+\(x_2\) & Normalized coordinate of \(Y\).
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:xtwo]{p.~\pageref*{nt:xtwo}}}\\
+\(\mu_U\) & Conditional law of \(x_1\) on \(U\).
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:muU]{p.~\pageref*{nt:muU}}}\\
+\(\nu_V\) & Conditional law of \(x_2\) on \(V\).
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:nuV]{p.~\pageref*{nt:nuV}}}\\
+\(w_0\) & Translated difference of cell centers
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:wzero]{p.~\pageref*{nt:wzero}}}\\
+\(b\) & Gauge radius bin index
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:b]{p.~\pageref*{nt:b}}}\\
+\(a_b^{\rm rad}\) & Left endpoint \(bs\) of the gauge radius bin.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:ab]{p.~\pageref*{nt:ab}}}\\
+\(b_{bl}\) & Joint radial and angular bin mass
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:bbl]{p.~\pageref*{nt:bbl}}}\\
+\(\mu(U)\nu(V)\) & Probability of a sample cell pair.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:pairmass]{p.~\pageref*{nt:pairmass}}}\\
+\(\psi\) & Smooth band multiplier profile.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:psi]{p.~\pageref*{nt:psi}}}\\
+\(\rho_{bl,y}\) & Annular distance measure for one group
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:rho]{p.~\pageref*{nt:rho}}}\\
+\(t\) & Physical radius variable
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:radius]{p.~\pageref*{nt:radius}}}\\
+\(f_{bl}\) & Band projection of the group measure
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:fbl]{p.~\pageref*{nt:fbl}}}\\
+\(\widehat f_{bl}\) & Transform in the radius variable.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:fblhat]{p.~\pageref*{nt:fblhat}}}\\
+\(\widehat{\rho_{bl,y}}\) & Transform of the weighted group measure.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:rhohat]{p.~\pageref*{nt:rhohat}}}\\[4pt]
+\(j\) & Displacement order, zero or two.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:j]{p.~\pageref*{nt:j}}}\\
+\(Y_{jl}\) & Vector of displaced radial transforms
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:Yjl]{p.~\pageref*{nt:Yjl}}}\\
+\(\tau\) & Fourier shift in normalized translation
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:tau]{p.~\pageref*{nt:tau}}}\\
+\(C_{jl}\) & Coefficient vector of the phase expansion
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:Cjl]{p.~\pageref*{nt:Cjl}}}\\
+\(q\) & Normalized displacement \(x_1-x_2+y\).
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:q]{p.~\pageref*{nt:q}}}\\
+\(a\) & Order of a normalized phase derivative.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:order]{p.~\pageref*{nt:order}}}\\
+\(C_a\) & Constant depending on derivative order.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:Ca]{p.~\pageref*{nt:Ca}}}\\
+\(\zeta\) & Fourier variable dual to \(x_2\).
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:zeta]{p.~\pageref*{nt:zeta}}}\\
+\(\widehat{\mu_U}\) & First conditional Fourier transform.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:muUhat]{p.~\pageref*{nt:muUhat}}}\\
+\(\widehat{\nu_V}\) & Second conditional Fourier transform.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:nuVhat]{p.~\pageref*{nt:nuVhat}}}\\
+\(c'\) & Small positive frequency cutoff constant.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:cprime]{p.~\pageref*{nt:cprime}}}\\
+\(f_b\) & Angular sum \(\sum_l f_{bl}\).
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:fb]{p.~\pageref*{nt:fb}}}\\
+\(E_{n,k}\) & Annular squared band norm.
+& \mbox{\S\ref{sec:local}} & \mbox{\hyperref[nt:Enk]{p.~\pageref*{nt:Enk}}}\\
+\(\mathcal Z_d(m)\) & Supremum of translation rectangle masses.
+& \mbox{\S\ref{sec:weighted}} & \mbox{\hyperref[nt:Zd]{p.~\pageref*{nt:Zd}}}\\
+\(B_{K,d}\) & Integrated tensor norm on \(K\)
+& \mbox{\S\ref{sec:weighted}} & \mbox{\hyperref[nt:BK]{p.~\pageref*{nt:BK}}}\\
+\(B_d\) & Piecewise function on \(H\)
+& \mbox{\S\ref{sec:weighted}} & \mbox{\hyperref[nt:Bd]{p.~\pageref*{nt:Bd}}}\\
+\(x\) & Sampling coordinate \(L(z-c)\)
+& \mbox{\S\ref{sec:weighted}} & \mbox{\hyperref[nt:x]{p.~\pageref*{nt:x}}}\\
+\(\tau'\) & Fourier shift in the second tensor factor.
+& \mbox{\S\ref{sec:weighted}} & \mbox{\hyperref[nt:tauprime]{p.~\pageref*{nt:tauprime}}}\\
+\(LM(s/M)^2\) & Local scale factor equal to \(s\).
+& \mbox{\S\ref{sec:weighted}} & \mbox{\hyperref[nt:localscale]{p.~\pageref*{nt:localscale}}}\\
+\(N_K\) & Number \(4^{h-h_0}\) of subsquares of \(H\).
+& \mbox{\S\ref{sec:weighted}} & \mbox{\hyperref[nt:NK]{p.~\pageref*{nt:NK}}}\\
+\(N_KLs^2\) & Normalization equal to \(1\) or \(1/2\).
+& \mbox{\S\ref{sec:weighted}} & \mbox{\hyperref[nt:normalization]{p.~\pageref*{nt:normalization}}}\\
+\(N\) & Number of squares in one assigned family.
+& \mbox{\S\ref{sec:cover}} & \mbox{\hyperref[nt:N]{p.~\pageref*{nt:N}}}\\
+\(w_d\) & Short test-rectangle side \(1/(Ld)\)
+& \mbox{\S\ref{sec:cover}} & \mbox{\hyperref[nt:width]{p.~\pageref*{nt:width}}}\\
+\(\ell_d\) & Long test-rectangle side \(1/(Ld^2)\)
+& \mbox{\S\ref{sec:cover}} & \mbox{\hyperref[nt:length]{p.~\pageref*{nt:length}}}\\
+\(L^{-1}\mathbb Z^2\) & Grid of candidate rectangle centers.
+& \mbox{\S\ref{sec:cover}} & \mbox{\hyperref[nt:lattice]{p.~\pageref*{nt:lattice}}}\\
+\(p\) & Newly covered squares in one greedy step.
+& \mbox{\S\ref{sec:cover}} & \mbox{\hyperref[nt:p]{p.~\pageref*{nt:p}}}\\
+\(1/p\) & Price charged to each newly covered square.
+& \mbox{\S\ref{sec:cover}} & \mbox{\hyperref[nt:price]{p.~\pageref*{nt:price}}}\\
+\(m\) & Measure placing each square's price on its witness.
+& \mbox{\S\ref{sec:cover}} & \mbox{\hyperref[nt:charges]{p.~\pageref*{nt:charges}}}\\
+\(m(H)\) & Total charge, counting selected rectangles.
+& \mbox{\S\ref{sec:cover}} & \mbox{\hyperref[nt:total]{p.~\pageref*{nt:total}}}\\
+\(j'\) & Remaining witness squares in a test rectangle.
+& \mbox{\S\ref{sec:cover}} & \mbox{\hyperref[nt:remaining]{p.~\pageref*{nt:remaining}}}\\
+\(\rho_z\) & Law of \(\phi(X-Y+z)\) & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:rhoz]{p.~\pageref*{nt:rhoz}}}\\
+\(H^\gamma(\mathbb R)\) & Sobolev space of order \(\gamma\) on the line & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:sobolev]{p.~\pageref*{nt:sobolev}}}\\
+\(\dim_{\mathrm H}\) & Hausdorff dimension & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:dimH]{p.~\pageref*{nt:dimH}}}\\
+\(\alpha,\delta\) & Regularity parameter and its truncation at one quarter & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}}\\
+\(\alpha',\delta'\) & Fixed exponent below \(\alpha\) in the covering argument and its truncation at one quarter & \mbox{\S\ref{sec:cover}} & \mbox{\hyperref[nt:alphaprime]{p.~\pageref*{nt:alphaprime}}}\\
+\(S_\alpha\) & Translations with less than the prescribed regularity & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:excset]{p.~\pageref*{nt:excset}}}\\
+\(\kappa\) & Order of the Hausdorff measure in the covering sum & \mbox{\S\ref{sec:cover}} & \mbox{\hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}}\\
+\end{longtable}
+
+\end{document}
